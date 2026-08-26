@@ -1,0 +1,48 @@
+<div
+  class="dropzone"
+  [class.dropzone--active]="isDragOver"
+  [class.dropzone--error]="errorMessage"
+  [class.dropzone--filled]="selectedFile"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+    @if (!selectedFile) {
+        <input
+        #fileInput
+        type="file"
+        accept=".csv,text/csv"
+        class="dropzone__input"
+        (change)="onFileInputChange($event)"
+        />
+
+        <svg class="dropzone__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3v12m0-12 4 4m-4-4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <p class="dropzone__title">Drop your CSV file here</p>
+        <p class="dropzone__subtitle">
+            <span>or </span>
+            <button type="button" class="dropzone__browse" (click)="fileInput.click()">browse</button>
+            <span> to choose a file</span>
+        </p>
+        <p class="dropzone__hint">.csv only, up to 10MB</p>
+    } @else {
+        <div class="dropzone__file">
+            <svg class="dropzone__file-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M14 2v6h6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <div class="dropzone__file-info">
+                <span class="dropzone__file-name">{{ selectedFile.name }}</span>
+                <span class="dropzone__file-size">{{ formatSize(selectedFile.size) }}</span>
+            </div>
+            <button type="button" class="dropzone__remove" (click)="removeFile()" aria-label="Remove file">✕</button>
+        </div>
+    }
+    @if (errorMessage) {
+        <p class="dropzone__error">{{ errorMessage }}</p>
+    }
+</div>
+

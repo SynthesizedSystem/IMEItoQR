@@ -1,0 +1,142 @@
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 40px 24px;
+  border: 2px dashed #c7cdd6;
+  border-radius: 12px;
+  background: #fafbfc;
+  color: #4b5563;
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dropzone--active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.dropzone--error {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.dropzone--filled {
+  padding: 16px 20px;
+  border-style: solid;
+}
+
+.dropzone__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dropzone__icon {
+  width: 32px;
+  height: 32px;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.dropzone--active .dropzone__icon {
+  color: #2563eb;
+}
+
+.dropzone__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.dropzone__subtitle {
+  margin: 0;
+  font-size: 13px;
+}
+
+.dropzone__browse {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.dropzone__hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.dropzone__file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.dropzone__file-icon {
+  width: 28px;
+  height: 28px;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.dropzone__file-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  text-align: left;
+  flex: 1;
+}
+
+.dropzone__file-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.dropzone__file-size {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.dropzone__remove {
+  background: #f3f4f6;
+  border: none;
+  border-radius: 999px;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.dropzone__remove:hover {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+.dropzone__error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #dc2626;
+}
