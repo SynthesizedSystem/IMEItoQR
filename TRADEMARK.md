@@ -1,0 +1,1 @@
+The company name, logo, and related trademarks are the property of their respective owners. They are not covered by the software license for this repository. Use of these trademarks is subject to the trademark owner's policies and applicable law.
